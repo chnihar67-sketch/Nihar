@@ -1,133 +1,121 @@
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
-import { GraduationCap, MapPin, Cpu, Globe } from 'lucide-react';
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  animate:  { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
-});
 
 const stats = [
-  { label: '2nd Year', sub: 'CSE Student',       icon: GraduationCap },
-  { label: '8.3 / 10', sub: 'CGPA',               icon: null },
-  { label: '2',         sub: 'Featured Projects', icon: Cpu },
-  { label: '4',         sub: 'Languages Spoken',  icon: Globe },
+  { value: '2nd',  mark: 'Year',  label: 'CSE Student',       color: 'var(--color-accent-violet)' },
+  { value: '8.3',  mark: '/10',   label: 'CGPA',               color: 'var(--color-accent-lime)' },
+  { value: '2',    mark: '+',     label: 'Featured Projects',  color: 'var(--color-accent-pink)' },
+  { value: '4',    mark: '',      label: 'Languages Spoken',   color: 'var(--color-accent-violet)' },
 ];
 
 export default function About() {
-  const [ref, inView] = useInView(0.12);
+  const [ref, inView] = useInView(0.1);
 
   return (
-    <section id="about" className="section-padding" style={{ background: '#0B0D12' }}>
+    <section id="about" style={{ background: 'var(--color-bg)', padding: 'clamp(5rem,8vh,7rem) 0' }}>
       <div className="container-custom" ref={ref}>
 
-        {/* Label */}
-        <motion.p
-          {...fadeUp(0)}
+        {/* ── Label row ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="section-label mb-10"
+          transition={{ duration: 0.5 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '3rem' }}
         >
-          01 · About
-        </motion.p>
+          {/* Template-style smiley SVG icon */}
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="var(--color-accent-violet)" strokeWidth="1.5"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="var(--color-accent-violet)" strokeWidth="1.5" strokeLinecap="round"/>
+            <circle cx="9" cy="10" r="1" fill="var(--color-accent-violet)"/>
+            <circle cx="15" cy="10" r="1" fill="var(--color-accent-violet)"/>
+          </svg>
+          <span className="section-label" style={{ color: 'var(--color-muted)' }}>About Me</span>
+        </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-start">
+        {/* ── Two column layout ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-x-[clamp(2.5rem,6vw,6rem)]" style={{ gap: 'clamp(2.5rem,6vw,6rem)', alignItems: 'start' }}>
 
-          {/* ── Left: intro text (3 cols) ── */}
+          {/* Left: headline */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-3 flex flex-col gap-6"
+            initial={{ opacity: 0, x: -30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h2
-              className="font-display font-bold"
-              style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#F5F5F5', letterSpacing: '-0.025em', lineHeight: 1.2 }}
-            >
-              A CSE student who builds things that actually work.
+            <h2 style={{
+              fontFamily: 'Space Grotesk', fontWeight: 600, margin: 0,
+              fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: '#fff',
+              letterSpacing: '-0.03em', lineHeight: 1.25,
+            }}>
+              A CSE student who{' '}
+              <span style={{ color: 'var(--color-accent-violet)' }}>builds things</span>{' '}
+              that actually work.
             </h2>
 
-            <div className="flex flex-col gap-4" style={{ color: '#A1A1AA', fontSize: '0.9rem', lineHeight: 1.75 }}>
-              <p>
-                I'm currently pursuing a Bachelor of Engineering in Computer Science and
-                Engineering at{' '}
-                <span style={{ color: '#F5F5F5' }}>
-                  PES Institute of Technology and Management
-                </span>
-                , Shivamogga. I have a strong interest in software development and
-                artificial intelligence.
-              </p>
-              <p>
-                I work with programming languages, web technologies, backend tools, and AI
-                APIs to develop practical applications — always exploring what's possible
-                and turning ideas into working software.
-              </p>
-            </div>
-
-            {/* Interest tags */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {['Software Development', 'Web Technologies', 'AI Applications', 'Open to Collaborations'].map(tag => (
-                <span key={tag} className="tech-chip">{tag}</span>
+            {/* Stats row — template style large numbers */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(2rem,5vw,4rem)', marginTop: 'clamp(2.5rem,4vw,3.5rem)' }}>
+              {stats.map(({ value, mark, label, color }) => (
+                <div key={label}>
+                  <p style={{ display: 'flex', alignItems: 'flex-start', gap: 2, margin: '0 0 0.5rem', fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 'clamp(2.8rem,5vw,4rem)', letterSpacing: '-0.04em', lineHeight: 1, color: '#fff' }}>
+                    <span>{value}</span>
+                    <span style={{ fontSize: '0.5em', marginTop: '0.2em', color }}>{mark}</span>
+                  </p>
+                  <p style={{ margin: 0, fontSize: 13, color: 'var(--color-muted)' }}>{label}</p>
+                </div>
               ))}
             </div>
 
-            {/* Currently building */}
-            <div
-              className="flex items-center gap-3 rounded-lg px-4 py-3 mt-2"
-              style={{ background: '#11151D', border: '1px solid #292E38', borderLeft: '2px solid #6C63FF' }}
-            >
-              <span className="w-2 h-2 rounded-full bg-green-500 flex-shrink-0" style={{ animation: 'pulse 2s infinite' }} />
-              <div>
-                <p className="text-xs" style={{ color: '#6B7280' }}>Currently building</p>
-                <p className="text-sm font-medium" style={{ color: '#F5F5F5' }}>
-                  AI-Based Infrastructure Damage Detection System
-                </p>
-              </div>
+            {/* CTA */}
+            <div style={{ marginTop: 'clamp(2.5rem,4vw,3rem)' }}>
+              <button
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn-primary"
+              >
+                See My Work
+              </button>
             </div>
           </motion.div>
 
-          {/* ── Right: stat cards (2 cols) ── */}
-          <div className="lg:col-span-2 grid grid-cols-2 gap-3">
-            {stats.map(({ label, sub }, i) => (
-              <motion.div
-                key={sub}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.1 + i * 0.07 }}
-                className="rounded-xl p-5 flex flex-col gap-1"
-                style={{ background: '#151922', border: '1px solid #292E38' }}
-              >
-                <span
-                  className="font-display font-bold"
-                  style={{ fontSize: '1.6rem', color: '#818CF8', letterSpacing: '-0.025em' }}
-                >
-                  {label}
-                </span>
-                <span className="text-xs" style={{ color: '#6B7280' }}>{sub}</span>
-              </motion.div>
-            ))}
+          {/* Right: text content */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.18 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', paddingTop: '0.5rem' }}
+          >
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.75, color: 'var(--color-muted)' }}>
+              I'm currently pursuing a Bachelor of Engineering in Computer Science and Engineering at{' '}
+              <span style={{ color: '#fff', fontWeight: 500 }}>PES Institute of Technology and Management</span>,
+              Shivamogga. I have a strong interest in software development and artificial intelligence.
+            </p>
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.75, color: 'var(--color-muted)' }}>
+              I work with programming languages, web technologies, backend tools, and AI APIs to develop
+              practical applications — always exploring new technologies and turning ideas into working software.
+            </p>
 
-            {/* Full-width location card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.38 }}
-              className="col-span-2 rounded-xl p-5 flex items-center gap-3"
-              style={{ background: '#151922', border: '1px solid #292E38' }}
-            >
-              <MapPin size={15} style={{ color: '#6B7280', flexShrink: 0 }} />
+            {/* Tags */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, paddingTop: 8 }}>
+              {['Software Development', 'Web Technologies', 'AI Applications', 'Open to Collaborations'].map(t => (
+                <span key={t} className="tech-chip">{t}</span>
+              ))}
+            </div>
+
+            {/* Currently building card */}
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 12,
+              padding: '14px 18px', borderRadius: 14, marginTop: 8,
+              background: 'var(--color-card)', border: '1px solid #1e2828',
+              borderLeft: '2px solid var(--color-accent-violet)',
+            }}>
+              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', flexShrink: 0, boxShadow: '0 0 6px #4ade80', display: 'inline-block' }} />
               <div>
-                <p className="text-xs" style={{ color: '#6B7280' }}>Location</p>
-                <p className="text-sm font-medium" style={{ color: '#F5F5F5' }}>
-                  Shivamogga, Karnataka, India
-                </p>
+                <p style={{ margin: 0, fontSize: 10, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Currently building</p>
+                <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: '#fff' }}>AI-Based Infrastructure Damage Detection System</p>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Thin rule */}
-        <div className="mt-20 h-px" style={{ background: '#292E38' }} />
+        <div style={{ marginTop: '5rem', height: 1, background: '#1e2828' }} />
       </div>
     </section>
   );

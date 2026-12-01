@@ -14,7 +14,7 @@ export default function Contact() {
   const [ref, inView] = useInView(0.08);
   const [form, setForm]     = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null); // loading | success
+  const [status, setStatus] = useState(null);
 
   const validate = () => {
     const e = {};
@@ -39,201 +39,151 @@ export default function Contact() {
     setErrors({});
     setStatus('loading');
     await new Promise(r => setTimeout(r, 1200));
-    const mailto = `mailto:chnihar67@gmail.com?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`From: ${form.name} (${form.email})\n\n${form.message}`)}`;
-    window.location.href = mailto;
+    window.location.href = `mailto:chnihar67@gmail.com?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(`From: ${form.name} (${form.email})\n\n${form.message}`)}`;
     setStatus('success');
     setForm({ name: '', email: '', subject: '', message: '' });
   };
 
-  const inputStyle = hasErr => ({
-    width: '100%',
-    padding: '10px 14px',
-    borderRadius: '8px',
-    fontSize: '14px',
-    background: '#11151D',
-    border: `1px solid ${hasErr ? '#7F1D1D' : '#292E38'}`,
-    color: '#F5F5F5',
-    outline: 'none',
-    transition: 'border-color 0.2s',
+  const inp = (hasErr) => ({
+    width: '100%', padding: '12px 14px', borderRadius: 10, fontSize: 14,
+    background: 'rgba(255,255,255,0.03)', color: 'var(--color-fg)',
+    border: `1px solid ${hasErr ? '#7F1D1D' : '#1e2828'}`, outline: 'none',
+    transition: 'border-color 0.2s', fontFamily: 'Inter, sans-serif',
   });
 
   return (
-    <section id="contact" className="section-padding" style={{ background: '#0B0D12' }}>
+    <section id="contact" style={{ background: 'var(--color-bg)', padding: 'clamp(5rem,8vh,7rem) 0' }}>
       <div className="container-custom" ref={ref}>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
+        {/* Header — template CTA style */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="section-label mb-4"
+          style={{ marginBottom: '3.5rem' }}
         >
-          06 · Contact
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.06 }}
-          className="mb-12"
-        >
-          <h2
-            className="font-display font-bold"
-            style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', color: '#F5F5F5', letterSpacing: '-0.025em' }}
-          >
-            Have an idea? Let's connect.
+          <span className="section-label">06 · Contact</span>
+          <h2 style={{
+            fontFamily: 'Space Grotesk', fontWeight: 700, margin: '0.75rem 0 0.75rem',
+            fontSize: 'clamp(2.2rem,5vw,3.5rem)', color: '#fff', letterSpacing: '-0.035em', lineHeight: 1.1,
+          }}>
+            Have an idea?{' '}
+            <span style={{ color: 'var(--color-accent-violet)' }}>Let's connect.</span>
           </h2>
-          <p className="text-sm mt-3 max-w-md" style={{ color: '#A1A1AA' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--color-muted)', maxWidth: 480 }}>
             I'm always interested in connecting with developers, exploring new technologies, and collaborating on interesting projects.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-5" style={{ gap: 'clamp(2rem,4vw,4rem)' }}>
 
-          {/* ── Info panel ── */}
+          {/* Info panel */}
           <motion.div
+            className="lg:col-span-2"
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-2 flex flex-col gap-3"
+            style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
           >
             {info.map(({ icon: Icon, label, value, href, accent }) => (
               href ? (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
+                <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="flex items-center gap-3 rounded-lg px-4 py-3.5 group"
-                  style={{ background: '#151922', border: `1px solid ${accent}20`, textDecoration: 'none', transition: 'border-color 0.2s' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent + '50'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = accent + '20'; }}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 12,
+                    padding: '12px 14px', borderRadius: 14, textDecoration: 'none',
+                    background: 'var(--color-card)', border: `1px solid ${accent}18`, transition: 'border-color 0.2s',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent + '45'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = accent + '18'; }}
                 >
                   <Icon size={15} style={{ color: accent, flexShrink: 0 }} />
-                  <div className="min-w-0">
-                    <p className="text-xs" style={{ color: '#6B7280' }}>{label}</p>
-                    <p className="text-sm font-medium truncate" style={{ color: '#F5F5F5' }}>{value}</p>
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ margin: 0, fontSize: 10, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{label}</p>
+                    <p style={{ margin: '1px 0 0', fontSize: 12, fontWeight: 500, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</p>
                   </div>
                 </a>
               ) : (
-                <div
-                  key={label}
-                  className="flex items-center gap-3 rounded-lg px-4 py-3.5"
-                  style={{ background: '#151922', border: `1px solid ${accent}15` }}
-                >
+                <div key={label} style={{
+                  display: 'flex', alignItems: 'center', gap: 12,
+                  padding: '12px 14px', borderRadius: 14,
+                  background: 'var(--color-card)', border: `1px solid ${accent}12`,
+                }}>
                   <Icon size={15} style={{ color: accent, flexShrink: 0 }} />
-                  <div className="min-w-0">
-                    <p className="text-xs" style={{ color: '#6B7280' }}>{label}</p>
-                    <p className="text-sm font-medium truncate" style={{ color: '#F5F5F5' }}>{value}</p>
+                  <div>
+                    <p style={{ margin: 0, fontSize: 10, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{label}</p>
+                    <p style={{ margin: '1px 0 0', fontSize: 12, fontWeight: 500, color: '#fff' }}>{value}</p>
                   </div>
                 </div>
               )
             ))}
           </motion.div>
 
-          {/* ── Contact form ── */}
+          {/* Form */}
           <motion.div
+            className="lg:col-span-3"
             initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.14 }}
-            className="lg:col-span-3"
+            transition={{ duration: 0.55, delay: 0.15 }}
           >
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="rounded-xl p-6 sm:p-8 flex flex-col gap-5"
-              style={{ background: '#151922', border: '1px solid #292E38' }}
+            <form onSubmit={handleSubmit} noValidate
+              style={{ background: 'var(--color-card)', border: '1px solid #1e2828', borderRadius: 20, padding: 'clamp(1.5rem,3vw,2rem)', display: 'flex', flexDirection: 'column', gap: 16 }}
             >
-              <div className="grid sm:grid-cols-2 gap-4">
-                {/* Name */}
-                <div>
-                  <label className="block text-xs mb-1.5" style={{ color: '#6B7280' }}>
-                    Name <span style={{ color: '#8B9DC3' }}>*</span>
-                  </label>
-                  <input
-                    type="text" name="name" value={form.name}
-                    onChange={handleChange} placeholder="Your name"
-                    style={inputStyle(!!errors.name)}
-    onFocus={e => { e.target.style.borderColor = errors.name ? '#7F1D1D' : '#6C63FF55'; }}
-                    onBlur={e  => { e.target.style.borderColor = errors.name ? '#7F1D1D' : '#292E38'; }}
-                  />
-                  {errors.name && <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#F87171' }}><AlertCircle size={10} />{errors.name}</p>}
-                </div>
+              <div className="card-accent-top" style={{ margin: '-1px -1px 0', borderRadius: '20px 20px 0 0' }} />
 
-                {/* Email */}
-                <div>
-                  <label className="block text-xs mb-1.5" style={{ color: '#6B7280' }}>
-                    Email <span style={{ color: '#8B9DC3' }}>*</span>
-                  </label>
-                  <input
-                    type="email" name="email" value={form.email}
-                    onChange={handleChange} placeholder="hello@example.com"
-                    style={inputStyle(!!errors.email)}
-                    onFocus={e => { e.target.style.borderColor = errors.email ? '#7F1D1D' : '#3a4455'; }}
-                    onBlur={e  => { e.target.style.borderColor = errors.email ? '#7F1D1D' : '#292E38'; }}
-                  />
-                  {errors.email && <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#F87171' }}><AlertCircle size={10} />{errors.email}</p>}
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 14 }}>
+                {[
+                  { name: 'name',  label: 'Name',  type: 'text',  placeholder: 'Your name' },
+                  { name: 'email', label: 'Email', type: 'email', placeholder: 'hello@example.com' },
+                ].map(f => (
+                  <div key={f.name}>
+                    <label style={{ display: 'block', fontSize: 11, color: 'var(--color-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                      {f.label} <span style={{ color: 'var(--color-accent-violet)' }}>*</span>
+                    </label>
+                    <input type={f.type} name={f.name} value={form[f.name]} onChange={handleChange} placeholder={f.placeholder} className="form-control" style={inp(!!errors[f.name])}
+                      onFocus={e => { e.target.style.borderColor = errors[f.name] ? '#7F1D1D' : 'rgba(108,99,255,0.5)'; }}
+                      onBlur={e  => { e.target.style.borderColor = errors[f.name] ? '#7F1D1D' : '#1e2828'; }}
+                    />
+                    {errors[f.name] && <p style={{ margin: '4px 0 0', fontSize: 11, color: '#F87171', display: 'flex', alignItems: 'center', gap: 4 }}><AlertCircle size={10} />{errors[f.name]}</p>}
+                  </div>
+                ))}
               </div>
 
-              {/* Subject */}
               <div>
-                <label className="block text-xs mb-1.5" style={{ color: '#6B7280' }}>
-                  Subject <span style={{ color: '#8B9DC3' }}>*</span>
+                <label style={{ display: 'block', fontSize: 11, color: 'var(--color-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Subject <span style={{ color: 'var(--color-accent-violet)' }}>*</span>
                 </label>
-                <input
-                  type="text" name="subject" value={form.subject}
-                  onChange={handleChange} placeholder="Let's collaborate"
-                  style={inputStyle(!!errors.subject)}
-                  onFocus={e => { e.target.style.borderColor = errors.subject ? '#7F1D1D' : '#3a4455'; }}
-                  onBlur={e  => { e.target.style.borderColor = errors.subject ? '#7F1D1D' : '#292E38'; }}
+                <input type="text" name="subject" value={form.subject} onChange={handleChange} placeholder="Let's collaborate" className="form-control" style={inp(!!errors.subject)}
+                  onFocus={e => { e.target.style.borderColor = errors.subject ? '#7F1D1D' : 'rgba(108,99,255,0.5)'; }}
+                  onBlur={e  => { e.target.style.borderColor = errors.subject ? '#7F1D1D' : '#1e2828'; }}
                 />
-                {errors.subject && <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#F87171' }}><AlertCircle size={10} />{errors.subject}</p>}
+                {errors.subject && <p style={{ margin: '4px 0 0', fontSize: 11, color: '#F87171', display: 'flex', alignItems: 'center', gap: 4 }}><AlertCircle size={10} />{errors.subject}</p>}
               </div>
 
-              {/* Message */}
               <div>
-                <label className="block text-xs mb-1.5" style={{ color: '#6B7280' }}>
-                  Message <span style={{ color: '#8B9DC3' }}>*</span>
+                <label style={{ display: 'block', fontSize: 11, color: 'var(--color-muted)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Message <span style={{ color: 'var(--color-accent-violet)' }}>*</span>
                 </label>
-                <textarea
-                  name="message" value={form.message}
-                  onChange={handleChange} rows={5}
-                  placeholder="Tell me about your idea..."
-                  style={{ ...inputStyle(!!errors.message), resize: 'none' }}
-                  onFocus={e => { e.target.style.borderColor = errors.message ? '#7F1D1D' : '#3a4455'; }}
-                  onBlur={e  => { e.target.style.borderColor = errors.message ? '#7F1D1D' : '#292E38'; }}
+                <textarea name="message" value={form.message} onChange={handleChange} rows={4} placeholder="Tell me about your idea..." className="form-control" style={{ ...inp(!!errors.message), resize: 'none' }}
+                  onFocus={e => { e.target.style.borderColor = errors.message ? '#7F1D1D' : 'rgba(108,99,255,0.5)'; }}
+                  onBlur={e  => { e.target.style.borderColor = errors.message ? '#7F1D1D' : '#1e2828'; }}
                 />
-                {errors.message && <p className="text-xs mt-1 flex items-center gap-1" style={{ color: '#F87171' }}><AlertCircle size={10} />{errors.message}</p>}
+                {errors.message && <p style={{ margin: '4px 0 0', fontSize: 11, color: '#F87171', display: 'flex', alignItems: 'center', gap: 4 }}><AlertCircle size={10} />{errors.message}</p>}
               </div>
 
-              {/* Success */}
               {status === 'success' && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 rounded-lg px-4 py-3 text-sm"
-                  style={{ background: '#052e16', border: '1px solid #166534', color: '#86efac' }}
-                >
-                  <CheckCircle2 size={14} />
-                  Your email client should have opened — looking forward to connecting!
+                <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, fontSize: 13, background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: '#86efac' }}>
+                  <CheckCircle2 size={14} /> Your email client should have opened!
                 </motion.div>
               )}
 
-              {/* Submit */}
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="btn-primary self-start"
-              >
+              <button type="submit" disabled={status === 'loading'} className="btn-primary w-full sm:w-auto justify-center">
                 {status === 'loading'
-                  ? <><Loader2 size={14} className="animate-spin" />Sending…</>
-                  : <><Send size={14} />Send Message</>
+                  ? <><Loader2 size={13} className="animate-spin" /> Sending…</>
+                  : <><Send size={13} /> Send Message</>
                 }
               </button>
-
-              <p className="text-xs" style={{ color: '#3A3D45' }}>
-                Clicking Send opens your default email client with the message pre-filled.
-              </p>
             </form>
           </motion.div>
         </div>

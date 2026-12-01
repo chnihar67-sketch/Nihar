@@ -2,55 +2,41 @@ import { motion } from 'framer-motion';
 import { ArrowUp, GitBranch, Link2, Mail } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Home',         href: '#home' },
-  { label: 'About',        href: '#about' },
-  { label: 'Education',    href: '#education' },
-  { label: 'Skills',       href: '#skills' },
-  { label: 'Projects',     href: '#projects' },
-  { label: 'Contact',      href: '#contact' },
+  { label: 'Home', href: '#home' }, { label: 'About', href: '#about' },
+  { label: 'Education', href: '#education' }, { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' }, { label: 'Contact', href: '#contact' },
 ];
 
 export default function Footer() {
   const go = href => document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-  const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer style={{ background: '#0B0D12', borderTop: '1px solid #292E38' }}>
-      <div className="container-custom px-5 sm:px-8 lg:px-10 py-14">
-        <div className="grid sm:grid-cols-3 gap-10">
+    <footer style={{ background: '#080e0e', borderTop: '1px solid #1e2828' }}>
+      <div className="container-custom" style={{ paddingTop: 'clamp(2.5rem,6vw,4rem)', paddingBottom: 'clamp(2rem,4vw,3rem)' }}>
+        <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr_1fr]" style={{ gap: 'clamp(2rem,5vw,3rem)' }}>
 
           {/* Brand */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2">
-              <div
-                className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold font-display"
-                style={{ background: '#151922', border: '1px solid #292E38', color: '#8B9DC3' }}
-              >
-                N
-              </div>
-              <span className="font-display font-semibold text-sm" style={{ color: '#F5F5F5' }}>
-                Nihar Chowdary
-              </span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {/* Logo — template style */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ width: 28, height: 28, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-accent-violet)', fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 13, color: '#fff' }}>N</div>
+              <span style={{ fontFamily: 'Space Grotesk', fontWeight: 600, fontSize: 15, color: 'var(--color-fg)', letterSpacing: '-0.01em' }}>Nihar Chowdary</span>
             </div>
-            <p className="text-xs leading-relaxed max-w-xs" style={{ color: '#6B7280' }}>
+            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.75, color: 'var(--color-muted)', maxWidth: 240 }}>
               Second-year CSE student passionate about software development and AI applications.
             </p>
-            <div className="flex gap-2">
+            <div style={{ display: 'flex', gap: 8 }}>
               {[
                 { icon: GitBranch, href: 'https://github.com/chnihar67-sketch',           label: 'GitHub' },
                 { icon: Link2,     href: 'https://www.linkedin.com/in/nihar-ch-819322389', label: 'LinkedIn' },
                 { icon: Mail,      href: 'mailto:chnihar67@gmail.com',                     label: 'Email' },
               ].map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
+                <a key={label} href={href} aria-label={label}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200"
-                  style={{ background: '#151922', border: '1px solid #292E38', color: '#6B7280' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#3a4455'; e.currentTarget.style.color = '#F5F5F5'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#292E38'; e.currentTarget.style.color = '#6B7280'; }}
+                  style={{ width: 40, height: 40, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#141b1b', border: '1px solid #1e2828', color: 'var(--color-muted)', transition: 'border-color 0.2s, color 0.2s', textDecoration: 'none' }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(108,99,255,0.4)'; e.currentTarget.style.color = '#fff'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#1e2828'; e.currentTarget.style.color = 'var(--color-muted)'; }}
                 >
                   <Icon size={13} />
                 </a>
@@ -60,16 +46,14 @@ export default function Footer() {
 
           {/* Nav */}
           <div>
-            <p className="text-xs uppercase tracking-widest mb-4" style={{ color: '#3A3D45' }}>Navigation</p>
-            <ul className="flex flex-col gap-2">
+            <p style={{ margin: '0 0 1rem', fontSize: 10, color: '#2a3535', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Navigation</p>
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
               {navLinks.map(({ label, href }) => (
                 <li key={label}>
-                  <button
-                    onClick={() => go(href)}
-                    className="text-xs transition-colors duration-150"
-                    style={{ color: '#6B7280' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = '#F5F5F5'; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = '#6B7280'; }}
+                  <button onClick={() => go(href)}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--color-muted)', padding: 0, transition: 'color 0.15s' }}
+                    onMouseEnter={e => { e.currentTarget.style.color = '#fff'; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = 'var(--color-muted)'; }}
                   >
                     {label}
                   </button>
@@ -78,54 +62,52 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact quick */}
+          {/* Contact */}
           <div>
-            <p className="text-xs uppercase tracking-widest mb-4" style={{ color: '#3A3D45' }}>Contact</p>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <a href="mailto:chnihar67@gmail.com" className="text-xs transition-colors" style={{ color: '#6B7280' }}
-                  onMouseEnter={e => { e.currentTarget.style.color = '#F5F5F5'; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = '#6B7280'; }}>
-                  chnihar67@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+918296143862" className="text-xs transition-colors" style={{ color: '#6B7280' }}
-                  onMouseEnter={e => { e.currentTarget.style.color = '#F5F5F5'; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = '#6B7280'; }}>
-                  +91 8296143862
-                </a>
-              </li>
-              <li>
-                <span className="text-xs" style={{ color: '#3A3D45' }}>Shivamogga, KA</span>
-              </li>
+            <p style={{ margin: '0 0 1rem', fontSize: 10, color: '#2a3535', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Contact</p>
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {[
+                { label: 'chnihar67@gmail.com', href: 'mailto:chnihar67@gmail.com' },
+                { label: '+91 8296143862',      href: 'tel:+918296143862' },
+              ].map(({ label, href }) => (
+                <li key={label}>
+                  <a href={href} style={{ fontSize: 12, color: 'var(--color-muted)', textDecoration: 'none', transition: 'color 0.15s' }}
+                    onMouseEnter={e => { e.currentTarget.style.color = '#fff'; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = 'var(--color-muted)'; }}
+                  >{label}</a>
+                </li>
+              ))}
+              <li><span style={{ fontSize: 12, color: '#2a3535' }}>Shivamogga, KA</span></li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 flex items-center justify-between gap-4" style={{ borderTop: '1px solid #292E38' }}>
-          <p className="text-xs" style={{ color: '#3A3D45' }}>
-            © 2026 Nihar Chowdary CH &nbsp;·&nbsp; PESITM Shivamogga
-          </p>
-          <p className="text-xs font-mono" style={{ color: '#3A3D45' }}>B.E. CSE · 2029</p>
+        <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-3" style={{ marginTop: 'clamp(2rem,4vw,3rem)', paddingTop: '1.5rem', borderTop: '1px solid #1e2828', textAlign: 'center' }}>
+          <p style={{ margin: 0, fontSize: 11, color: '#2a3535' }}>© 2026 Nihar Chowdary CH · PESITM · B.E. CSE 2029</p>
+          <p style={{ margin: 0, fontSize: 11, fontFamily: 'monospace', color: '#2a3535' }}>Built with React & Tailwind</p>
         </div>
       </div>
 
       {/* Back to top */}
       <motion.button
-        onClick={toTop}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className="fixed bottom-6 right-6 w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-200 z-40"
-        style={{ background: '#151922', border: '1px solid #292E38', color: '#6B7280' }}
         whileHover={{ y: -2 }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = '#3a4455'; e.currentTarget.style.color = '#F5F5F5'; }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = '#292E38'; e.currentTarget.style.color = '#6B7280'; }}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1 }}
+        style={{
+          position: 'fixed', bottom: 24, right: 24,
+          width: 40, height: 40, borderRadius: 10,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: 'var(--color-accent-violet)', color: '#fff',
+          border: 'none', cursor: 'pointer', zIndex: 40,
+          boxShadow: '0 4px 20px rgba(108,99,255,0.4)',
+          transition: 'transform 0.2s',
+        }}
       >
-        <ArrowUp size={15} />
+        <ArrowUp size={16} />
       </motion.button>
     </footer>
   );

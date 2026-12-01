@@ -1,359 +1,237 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, Download, ArrowRight, GitBranch, Link2, Mail } from 'lucide-react';
 
-/* ── Typewriter ─────────────────────────────────────────────── */
 const roles = ['Software Developer', 'AI Enthusiast', 'Web Developer'];
 
 function useTypewriter(words) {
   const [text, setText]         = useState('');
   const [deleting, setDeleting] = useState(false);
   const [idx, setIdx]           = useState(0);
-
   useEffect(() => {
-    const word = words[idx];
-    let t;
+    const word = words[idx]; let t;
     if (!deleting) {
-      if (text.length < word.length) {
-        t = setTimeout(() => setText(word.slice(0, text.length + 1)), 70);
-      } else {
-        t = setTimeout(() => setDeleting(true), 2200);
-      }
+      if (text.length < word.length) t = setTimeout(() => setText(word.slice(0, text.length + 1)), 70);
+      else t = setTimeout(() => setDeleting(true), 2200);
     } else {
-      if (text.length > 0) {
-        t = setTimeout(() => setText(text.slice(0, -1)), 38);
-      } else {
-        setDeleting(false);
-        setIdx(i => (i + 1) % words.length);
-      }
+      if (text.length > 0) t = setTimeout(() => setText(text.slice(0, -1)), 38);
+      else { setDeleting(false); setIdx(i => (i + 1) % words.length); }
     }
     return () => clearTimeout(t);
   }, [text, deleting, idx, words]);
-
   return text;
 }
 
-/* ── Minimal code sculpture ─────────────────────────────────── */
-function CodeSculpture() {
-  const lines = [
-    { indent: 0, parts: [{ t: 'const ', c: 'code-keyword' }, { t: 'developer', c: 'code-property' }, { t: ' = {', c: 'text-muted' }] },
-    { indent: 1, parts: [{ t: 'name: ', c: 'code-property' }, { t: '"Nihar Chowdary CH"', c: 'code-string' }, { t: ',', c: 'text-muted' }] },
-    { indent: 1, parts: [{ t: 'focus: ', c: 'code-property' }, { t: '["Web Dev", "AI"]', c: 'code-string' }, { t: ',', c: 'text-muted' }] },
-    { indent: 1, parts: [{ t: 'cgpa: ', c: 'code-property' }, { t: '8.3', c: 'code-number' }, { t: ',', c: 'text-muted' }] },
-    { indent: 1, parts: [{ t: 'status: ', c: 'code-property' }, { t: '"Building"', c: 'code-string' }, { t: ',', c: 'text-muted' }] },
-    { indent: 0, parts: [{ t: '}', c: 'text-muted' }] },
-  ];
+const socials = [
+  { icon: GitBranch, href: 'https://github.com/chnihar67-sketch',           label: 'GitHub' },
+  { icon: Link2,     href: 'https://www.linkedin.com/in/nihar-ch-819322389', label: 'LinkedIn' },
+  { icon: Mail,      href: 'mailto:chnihar67@gmail.com',                     label: 'Email' },
+];
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.4 }}
-      className="animate-float"
-      style={{ fontFamily: "'Space Grotesk', monospace" }}
-    >
-      {/* Window chrome */}
-      <div
-        className="rounded-xl overflow-hidden"
-        style={{ background: '#151922', border: '1px solid #292E38', boxShadow: '0 24px 64px rgba(0,0,0,0.5)' }}
-      >
-        {/* Titlebar */}
-        <div
-          className="flex items-center gap-2 px-4 py-3"
-          style={{ borderBottom: '1px solid #292E38', background: '#11151D' }}
-        >
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#3A3D45' }} />
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#3A3D45' }} />
-          <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#3A3D45' }} />
-          <span className="ml-3 text-xs" style={{ color: '#4B5563' }}>developer.js</span>
-        </div>
-
-        {/* Code */}
-        <div className="px-5 py-5 text-sm leading-7 font-mono">
-          {lines.map((line, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 + i * 0.08, duration: 0.4 }}
-              className="flex"
-            >
-              {/* Line number */}
-              <span className="select-none w-6 mr-4 text-right text-xs" style={{ color: '#3A3D45' }}>
-                {i + 1}
-              </span>
-              {/* Content */}
-              <span style={{ paddingLeft: `${line.indent * 1.25}rem` }}>
-                {line.parts.map((p, j) => (
-                  <span key={j} className={p.c}>{p.t}</span>
-                ))}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Footer bar */}
-        <div
-          className="flex items-center justify-between px-5 py-2.5"
-          style={{ borderTop: '1px solid #292E38', background: '#11151D' }}
-        >
-          <span className="text-xs" style={{ color: '#4B5563' }}>JavaScript</span>
-          <span className="flex items-center gap-1.5 text-xs" style={{ color: '#4B5563' }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 opacity-70" />
-            Active
-          </span>
-        </div>
-      </div>
-
-      {/* Floating stat cards */}
-      <motion.div
-        initial={{ opacity: 0, x: 16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.0, duration: 0.5 }}
-        className="absolute -right-6 top-8 rounded-lg px-4 py-3"
-        style={{ background: '#151922', border: '1px solid #292E38', boxShadow: '0 8px 24px rgba(0,0,0,0.3)' }}
-      >
-        <p className="text-xs" style={{ color: '#6B7280' }}>CGPA</p>
-        <p className="font-display font-bold text-lg" style={{ color: '#818CF8' }}>8.3 / 10</p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: -16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.1, duration: 0.5 }}
-        className="absolute -left-6 bottom-10 rounded-lg px-4 py-3"
-        style={{ background: '#151922', border: '1px solid #292E38', boxShadow: '0 8px 24px rgba(0,0,0,0.3)' }}
-      >
-        <p className="text-xs" style={{ color: '#6B7280' }}>Projects</p>
-        <p className="font-display font-bold text-lg" style={{ color: '#F5F5F5' }}>2 Built</p>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/* ── Hero ───────────────────────────────────────────────────── */
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 22 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
-});
-
-/* ── Photo card shown on right side ── */
 function PhotoCard() {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.94 }}
+      initial={{ opacity: 0, scale: 0.93 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
+      transition={{ duration: 0.7, delay: 0.3, ease: [0.22,1,0.36,1] }}
       className="relative flex items-center justify-center"
     >
-      {/* Soft glow behind photo */}
-      <div
-        className="absolute w-72 h-72 rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%)' }}
-      />
+      {/* Soft ambient glow */}
+      <div style={{
+        position: 'absolute', width: 320, height: 320, borderRadius: '50%', pointerEvents: 'none',
+        background: 'radial-gradient(circle, rgba(108,99,255,0.1) 0%, transparent 70%)',
+      }} />
 
-      {/* Photo frame */}
-      <div className="relative">
-        {/* Outer ring */}
-        <div
-          className="w-72 h-72 rounded-2xl p-0.5"
-          style={{
-            background: 'linear-gradient(135deg, rgba(108,99,255,0.5) 0%, rgba(79,142,247,0.3) 50%, rgba(56,189,248,0.2) 100%)',
-            boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
-          }}
-        >
-          <div
-            className="w-full h-full rounded-2xl overflow-hidden"
-            style={{ background: '#151922' }}
-          >
+      <div className="relative hero-photo">
+        {/* Photo frame with gradient border */}
+        <div style={{
+          padding: 2, borderRadius: 24,
+          background: 'linear-gradient(135deg, rgba(108,99,255,0.6) 0%, rgba(79,142,247,0.4) 50%, rgba(200,240,96,0.3) 100%)',
+          boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
+        }}>
+          <div style={{ borderRadius: 22, overflow: 'hidden', width: 280, height: 320, background: '#141b1b' }}>
             <img
               src="/nihar.jpg"
               alt="Nihar Chowdary CH"
-              className="w-full h-full object-cover object-top"
-              style={{ filter: 'contrast(1.02) brightness(1.02)' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
             />
           </div>
         </div>
 
-        {/* CGPA badge — top right */}
+        {/* CGPA badge */}
         <motion.div
-          initial={{ opacity: 0, x: 16, y: -8 }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 1.0, duration: 0.5 }}
-          className="absolute -top-4 -right-5 rounded-xl px-4 py-2.5"
           style={{
-            background: '#151922',
-            border: '1px solid rgba(108,99,255,0.3)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+            position: 'absolute', top: -16, right: -20,
+            background: '#141b1b', border: '1px solid rgba(108,99,255,0.35)',
+            borderRadius: 14, padding: '10px 16px',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
           }}
         >
-          <p className="text-xs" style={{ color: '#6B7280' }}>CGPA</p>
-          <p className="font-display font-bold text-base" style={{ color: '#818CF8' }}>8.3 / 10</p>
+          <p style={{ margin: 0, fontSize: 10, color: 'var(--color-muted)' }}>CGPA</p>
+          <p style={{ margin: 0, fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 20, color: 'var(--color-accent-violet)', letterSpacing: '-0.02em' }}>8.3<span style={{ fontSize: 12 }}>/10</span></p>
         </motion.div>
 
-        {/* Projects badge — bottom left */}
+        {/* Projects badge */}
         <motion.div
-          initial={{ opacity: 0, x: -16, y: 8 }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 1.1, duration: 0.5 }}
-          className="absolute -bottom-4 -left-5 rounded-xl px-4 py-2.5"
           style={{
-            background: '#151922',
-            border: '1px solid rgba(56,189,248,0.25)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+            position: 'absolute', bottom: -16, left: -20,
+            background: '#141b1b', border: '1px solid rgba(200,240,96,0.3)',
+            borderRadius: 14, padding: '10px 16px',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
           }}
         >
-          <p className="text-xs" style={{ color: '#6B7280' }}>Projects</p>
-          <p className="font-display font-bold text-base" style={{ color: '#38BDF8' }}>2 Built</p>
+          <p style={{ margin: 0, fontSize: 10, color: 'var(--color-muted)' }}>Projects</p>
+          <p style={{ margin: 0, fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 20, color: 'var(--color-accent-lime)', letterSpacing: '-0.02em' }}>2 Built</p>
         </motion.div>
 
-        {/* Status dot — bottom right corner of photo */}
+        {/* Available pill */}
         <motion.div
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1.2, duration: 0.4 }}
-          className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full px-2.5 py-1"
-          style={{ background: 'rgba(11,13,18,0.85)', border: '1px solid rgba(74,222,128,0.3)', backdropFilter: 'blur(8px)' }}
+          style={{
+            position: 'absolute', bottom: 12, right: 12,
+            display: 'flex', alignItems: 'center', gap: 6,
+            background: 'rgba(12,18,18,0.88)', border: '1px solid rgba(74,222,128,0.3)',
+            borderRadius: 999, padding: '5px 10px', backdropFilter: 'blur(8px)',
+          }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-green-400" style={{ boxShadow: '0 0 6px #4ade80' }} />
-          <span className="text-xs font-medium" style={{ color: '#86efac' }}>Available</span>
+          <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 6px #4ade80', display: 'inline-block' }} />
+          <span style={{ fontSize: 11, fontWeight: 500, color: '#86efac' }}>Available</span>
         </motion.div>
+
+        {/* Spinning star (from template) */}
+        <motion.img
+          src="/star.png"
+          alt=""
+          className="star-spin"
+          style={{ position: 'absolute', bottom: -30, right: -30, width: 64, height: 64, pointerEvents: 'none' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4 }}
+        />
       </div>
     </motion.div>
   );
 }
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, delay, ease: [0.22,1,0.36,1] },
+});
 
 export default function Hero() {
   const typedText = useTypewriter(roles);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ background: '#0B0D12' }}
-    >
-      {/* Dot grid */}
-      <div className="absolute inset-0 dot-grid opacity-60 pointer-events-none" />
+    <section id="home" style={{ position: 'relative', minHeight: '100svh', display: 'flex', alignItems: 'center', overflow: 'hidden', background: 'var(--color-bg)' }}>
+      {/* Template grid background */}
+      <div className="page-bg" />
 
-      {/* Ambient glows */}
-      <div className="hero-glow-left" />
-      <div className="hero-glow-right" />
+      {/* Ambient glow — clamped so it never causes horizontal overflow */}
+      <div style={{
+        position: 'absolute', top: '15%', left: '-5%',
+        width: 'clamp(280px, 40vw, 500px)', height: 'clamp(280px, 40vw, 500px)',
+        borderRadius: '50%', pointerEvents: 'none',
+        background: 'radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 70%)',
+      }} />
 
-      <div className="container-custom w-full section-padding pt-28 lg:pt-0 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center min-h-screen">
+      <div className="container-custom" style={{ position: 'relative', zIndex: 1, width: '100%', paddingTop: 100, paddingBottom: 60 }}>
+        <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: 'clamp(2.5rem,5vw,3rem)', alignItems: 'center' }}>
 
-          {/* ── Left: text ── */}
-          <div className="flex flex-col gap-7">
+          {/* ── Left ── */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(1.1rem,3vw,1.6rem)' }}>
 
-            {/* Status badge */}
-            <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-full"
-              style={{ background: 'rgba(108,99,255,0.1)', border: '1px solid rgba(108,99,255,0.25)' }}>
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400" style={{ boxShadow: '0 0 6px #4ade80' }} />
-              <span className="text-xs font-medium" style={{ color: '#a5b4fc' }}>
-                Open to collaborations
+            {/* Location-style badge */}
+            <motion.div {...fadeUp(0)} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, width: 'fit-content' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6,
+                padding: '6px 14px', borderRadius: 999,
+                background: 'rgba(108,99,255,0.1)', border: '1px solid rgba(108,99,255,0.25)',
+                fontSize: 12, fontWeight: 500, color: '#a5acff',
+              }}>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 6px #4ade80', display: 'inline-block' }} />
+                Based in Shivamogga, Karnataka
               </span>
             </motion.div>
 
             {/* Name */}
             <div>
-              <motion.h1
-                {...fadeUp(0.08)}
-                className="font-display font-bold leading-none"
-                style={{ fontSize: 'clamp(2.6rem, 6vw, 4.2rem)', color: '#F5F5F5', letterSpacing: '-0.03em' }}
-              >
+              <motion.h1 {...fadeUp(0.08)} style={{
+                fontFamily: 'Space Grotesk', fontWeight: 700, lineHeight: 1,
+                fontSize: 'clamp(2.25rem, 8vw, 4.5rem)', color: '#fff', letterSpacing: '-0.03em', margin: 0,
+                overflowWrap: 'break-word',
+              }}>
                 NIHAR
               </motion.h1>
-              <motion.h1
-                {...fadeUp(0.14)}
-                className="font-display font-bold leading-none name-gradient"
-                style={{
-                  fontSize: 'clamp(2.6rem, 6vw, 4.2rem)',
-                  letterSpacing: '-0.03em',
-                }}
-              >
+              <motion.h1 {...fadeUp(0.14)} className="name-gradient" style={{
+                fontFamily: 'Space Grotesk', fontWeight: 700, lineHeight: 1,
+                fontSize: 'clamp(2.25rem, 8vw, 4.5rem)', letterSpacing: '-0.03em', margin: 0,
+                overflowWrap: 'break-word',
+              }}>
                 CHOWDARY CH
               </motion.h1>
             </div>
 
             {/* Tagline */}
-            <motion.div {...fadeUp(0.22)} className="flex flex-col gap-1.5">
-              <p
-                className="font-display font-semibold"
-                style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', color: '#F5F5F5' }}
-              >
+            <motion.div {...fadeUp(0.2)}>
+              <p style={{ fontFamily: 'Space Grotesk', fontWeight: 600, fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', color: '#fff', margin: 0 }}>
                 Building Ideas Into Digital Experiences.
               </p>
-              <p className="text-sm" style={{ color: '#6B7280' }}>
-                CSE Student&nbsp;&nbsp;·&nbsp;&nbsp;
-                <span className="cursor-blink" style={{ color: '#818CF8' }}>
-                  {typedText}
-                </span>
+              <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 6 }}>
+                CSE Student · <span className="cursor-blink" style={{ color: 'var(--color-accent-violet)' }}>{typedText}</span>
               </p>
             </motion.div>
 
             {/* Description */}
-            <motion.p {...fadeUp(0.3)} className="text-sm leading-relaxed max-w-md" style={{ color: '#A1A1AA' }}>
-              I'm a second-year CSE student passionate about software development, web
-              technologies, and AI-powered applications — turning ideas into working
-              digital solutions.
+            <motion.p {...fadeUp(0.28)} style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--color-muted)', maxWidth: 420, margin: 0 }}>
+              Second-year CSE student passionate about software development, web technologies, and AI-powered applications — turning ideas into working digital solutions.
             </motion.p>
 
             {/* CTAs */}
-            <motion.div {...fadeUp(0.38)} className="flex flex-wrap gap-3">
-              <button
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn-primary"
-              >
-                Explore Projects
-                <ArrowRight size={14} />
+            <motion.div {...fadeUp(0.35)} style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })} className="btn-primary">
+                Explore Projects <ArrowRight size={13} />
               </button>
-              <a
-                href="/Nihar-Chowdary-CH-Resume-Replica.pdf"
-                download="Nihar-Chowdary-CH-Resume.pdf"
-                className="btn-secondary"
-              >
-                <Download size={14} />
-                Download Resume
+              <a href="/nihar-resume.pdf" download className="btn-secondary">
+                <Download size={13} /> Resume
               </a>
             </motion.div>
 
-            {/* Socials */}
-            <motion.div {...fadeUp(0.44)} className="flex items-center gap-3 pt-1">
-              <span className="text-xs uppercase tracking-widest" style={{ color: '#3A3D45' }}>
-                Links
-              </span>
-              <span className="flex-1 max-w-8 h-px" style={{ background: '#292E38' }} />
-              {[
-                { icon: GitBranch, href: 'https://github.com/chnihar67-sketch',           label: 'GitHub' },
-                { icon: Link2,     href: 'https://www.linkedin.com/in/nihar-ch-819322389', label: 'LinkedIn' },
-                { icon: Mail,      href: 'mailto:chnihar67@gmail.com',                     label: 'Email' },
-              ].map(({ icon: Icon, href, label }) => (
+            {/* Socials — template style circular icons */}
+            <motion.div {...fadeUp(0.42)} style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 4 }}>
+              <span style={{ fontSize: 11, color: '#2a3535', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Connect</span>
+              <span style={{ flex: '0 0 32px', height: 1, background: '#1e2828' }} />
+              {socials.map(({ icon: Icon, href, label }) => (
                 <a
-                  key={label}
-                  href={href}
+                  key={label} href={href} aria-label={label}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
-                  style={{ background: '#151922', border: '1px solid #292E38', color: '#6B7280' }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = '#3a4455';
-                    e.currentTarget.style.color = '#F5F5F5';
+                  className="social-btn"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    width: 36, height: 36, borderRadius: '50%',
+                    border: '1px solid rgba(255,255,255,0.15)', color: '#fff', overflow: 'hidden',
+                    transition: 'border-color 0.25s, transform 0.25s', textDecoration: 'none',
                   }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = '#292E38';
-                    e.currentTarget.style.color = '#6B7280';
-                  }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(108,99,255,0.6)'; e.currentTarget.style.transform = 'scale(1.08)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'; e.currentTarget.style.transform = 'scale(1)'; }}
                 >
-                  <Icon size={15} />
+                  <Icon size={14} />
                 </a>
               ))}
             </motion.div>
           </div>
 
-          {/* ── Right: photo ── */}
-          <div className="hidden lg:flex items-center justify-center h-[420px]">
+          {/* ── Right: Photo (below text on mobile, right side on desktop) ── */}
+          <div className="flex justify-center lg:justify-end order-2 lg:order-1 pt-2">
             <PhotoCard />
           </div>
         </div>
@@ -362,15 +240,17 @@ export default function Hero() {
         <motion.button
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
+          transition={{ delay: 1.5 }}
           onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-          aria-label="Scroll to about"
+          aria-label="Scroll down"
+          style={{
+            position: 'absolute', bottom: 24, left: '50%', transform: 'translateX(-50%)',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+            background: 'none', border: 'none', cursor: 'pointer',
+          }}
         >
           <span className="section-label">Scroll</span>
-          <div className="scroll-indicator" style={{ color: '#3A3D45' }}>
-            <ArrowDown size={15} />
-          </div>
+          <div className="scroll-cue" style={{ color: '#2a3535' }}><ArrowDown size={15} /></div>
         </motion.button>
       </div>
     </section>

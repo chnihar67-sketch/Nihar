@@ -12,9 +12,24 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false);
-  const [menuOpen, setMenuOpen]     = useState(false);
-  const [active, setActive]         = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive]     = useState('home');
+
+  // Lock body scroll while the mobile drawer is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  // Close the drawer on Escape or when resizing up to desktop
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -22,17 +37,14 @@ export default function Navbar() {
       const ids = navLinks.map(l => l.href.slice(1));
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
-        if (el && window.scrollY >= el.offsetTop - 130) {
-          setActive(ids[i]);
-          break;
-        }
+        if (el && window.scrollY >= el.offsetTop - 130) { setActive(ids[i]); break; }
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (href) => {
+  const go = href => {
     setMenuOpen(false);
     document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -42,29 +54,24 @@ export default function Navbar() {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'rgba(11,13,18,0.92)' : 'transparent',
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+        transition: 'background 0.3s, border-color 0.3s',
+        background: scrolled ? 'rgba(12,18,18,0.92)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid #292E38' : '1px solid transparent',
+        borderBottom: scrolled ? '1px solid #1e2828' : '1px solid transparent',
       }}
     >
       <div className="container-custom flex items-center justify-between py-4">
 
         {/* Logo */}
-        <button
-          onClick={() => go('#home')}
-          className="flex items-center gap-2.5 group"
-          aria-label="Home"
-        >
-          {/* Monogram mark */}
-          <div
-            className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold font-display"
-            style={{ background: '#151922', border: '1px solid #292E38', color: '#8B9DC3' }}
-          >
-            N
-          </div>
-          <span className="font-display font-semibold text-sm text-primary tracking-tight">
+        <button onClick={() => go('#home')} className="flex items-center gap-2.5 flex-shrink-0" aria-label="Home">
+          <div style={{
+            width: 28, height: 28, borderRadius: 8, display: 'flex', alignItems: 'center',
+            justifyContent: 'center', background: 'var(--color-accent-violet)',
+            fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 13, color: '#fff',
+          }}>N</div>
+          <span className="hidden min-[380px]:inline" style={{ fontFamily: 'Space Grotesk', fontWeight: 600, fontSize: 15, color: 'var(--color-fg)', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
             Nihar Chowdary
           </span>
         </button>
@@ -72,26 +79,31 @@ export default function Navbar() {
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map(({ label, href }) => {
-            const id = href.slice(1);
-            const isActive = active === id;
+            const isActive = active === href.slice(1);
             return (
               <button
                 key={label}
                 onClick={() => go(href)}
-                className="relative px-3.5 py-1.5 text-sm rounded-md transition-colors duration-200"
-                style={{ color: isActive ? '#F5F5F5' : '#A1A1AA' }}
-                onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = '#F5F5F5'; }}
-                onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = '#A1A1AA'; }}
+                style={{
+                  position: 'relative', padding: '6px 14px', borderRadius: 8, fontSize: 13,
+                  fontWeight: 500, color: isActive ? '#fff' : 'var(--color-muted)',
+                  transition: 'color 0.2s', background: 'transparent', border: 'none', cursor: 'pointer',
+                }}
+                onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = '#fff'; }}
+                onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = 'var(--color-muted)'; }}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-md"
-                    style={{ background: 'rgba(108,99,255,0.1)', border: '1px solid rgba(108,99,255,0.25)' }}
+                    style={{
+                      position: 'absolute', inset: 0, borderRadius: 8,
+                      background: 'rgba(108,99,255,0.12)',
+                      border: '1px solid rgba(108,99,255,0.25)',
+                    }}
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="relative z-10">{label}</span>
+                <span style={{ position: 'relative', zIndex: 1 }}>{label}</span>
               </button>
             );
           })}
@@ -100,23 +112,25 @@ export default function Navbar() {
         {/* Resume CTA */}
         <div className="hidden md:block">
           <a
-            href="/Nihar-Chowdary-CH-Resume-Replica.pdf"
+            href="/nihar-resume.pdf"
             download="Nihar-Chowdary-CH-Resume.pdf"
-            className="btn-secondary text-xs px-4 py-2 flex items-center gap-1.5"
+            className="btn-secondary text-xs"
+            style={{ padding: '8px 18px', fontSize: '0.75rem' }}
           >
-            <Download size={13} />
+            <Download size={12} />
             Resume
           </a>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile hamburger — 44px touch target */}
         <button
-          className="md:hidden p-2 rounded-md text-secondary transition-colors"
-          style={{ border: '1px solid #292E38', background: '#151922' }}
+          className="md:hidden rounded-lg"
+          style={{ border: '1px solid #1e2828', background: '#141b1b', color: 'var(--color-fg)', width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
           onClick={() => setMenuOpen(o => !o)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -128,31 +142,26 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden"
-            style={{ borderTop: '1px solid #292E38', background: 'rgba(11,13,18,0.97)' }}
+            style={{ borderTop: '1px solid #1e2828', background: 'rgba(12,18,18,0.97)', overflow: 'hidden' }}
           >
             <div className="px-5 py-4 flex flex-col gap-1">
               {navLinks.map(({ label, href }) => (
                 <button
                   key={label}
                   onClick={() => go(href)}
-                  className="text-left px-3 py-2.5 rounded-md text-sm transition-colors duration-150"
+                  className="nav-drawer-link"
                   style={{
-                    color: active === href.slice(1) ? '#F5F5F5' : '#A1A1AA',
-                    background: active === href.slice(1) ? '#1C2130' : 'transparent',
+                    textAlign: 'left', padding: '12px 14px', borderRadius: 8, fontSize: 14,
+                    fontWeight: 500, background: active === href.slice(1) ? 'rgba(108,99,255,0.1)' : 'transparent',
+                    color: active === href.slice(1) ? '#a5acff' : 'var(--color-fg)',
+                    border: 'none', cursor: 'pointer', transition: 'background 0.15s',
                   }}
                 >
                   {label}
                 </button>
               ))}
-              <a
-                href="/Nihar-Chowdary-CH-Resume-Replica.pdf"
-                download="Nihar-Chowdary-CH-Resume.pdf"
-                className="btn-secondary justify-center mt-3"
-                onClick={() => setMenuOpen(false)}
-              >
-                <Download size={13} />
-                Download Resume
+              <a href="/nihar-resume.pdf" download className="btn-secondary justify-center mt-3" style={{ fontSize: '0.8rem', padding: '12px 18px' }}>
+                <Download size={13} /> Download Resume
               </a>
             </div>
           </motion.div>

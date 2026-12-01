@@ -13,64 +13,58 @@ export default function Certifications() {
   const [ref, inView] = useInView(0.1);
 
   return (
-    <section id="certifications" className="section-padding" style={{ background: '#0B0D12' }}>
+    <section id="certifications" style={{ background: 'var(--color-bg)', padding: 'clamp(5rem,8vh,7rem) 0' }}>
       <div className="container-custom" ref={ref}>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="section-label mb-10"
+          style={{ marginBottom: '3.5rem' }}
         >
-          05 · Credentials &amp; Languages
-        </motion.p>
+          <span className="section-label">05 · Credentials &amp; Languages</span>
+          <h2 style={{ fontFamily: 'Space Grotesk', fontWeight: 600, margin: '0.75rem 0 0', fontSize: 'clamp(2rem,4vw,2.8rem)', color: '#fff', letterSpacing: '-0.03em' }}>
+            Credentials & Fluency
+          </h2>
+        </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2" style={{ gap: 'clamp(2rem,4vw,4rem)', alignItems: 'start' }}>
 
-          {/* ── Certification ── */}
+          {/* Certification */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            initial={{ opacity: 0, x: -24 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <p className="text-xs mb-5" style={{ color: '#6B7280' }}>Certifications</p>
+            <p style={{ margin: '0 0 1.25rem', fontSize: 11, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Certifications</p>
 
-            <div
-              className="rounded-xl overflow-hidden"
-              style={{ background: '#151922', border: '1px solid #292E38' }}
+            <div style={{ background: 'var(--color-card)', border: '1px solid #1e2828', borderRadius: 20, overflow: 'hidden', transition: 'border-color 0.25s' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(108,99,255,0.3)'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1e2828'; }}
             >
-              <div className="card-accent-line" />
-              <div className="p-6">
-                <div className="flex items-start gap-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: '#1C2130', border: '1px solid #292E38' }}
-                  >
-                    <Award size={17} style={{ color: '#818CF8' }} />
+              <div className="card-accent-top" />
+              <div style={{ padding: 24 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(108,99,255,0.1)', border: '1px solid rgba(108,99,255,0.2)', flexShrink: 0 }}>
+                    <Award size={18} style={{ color: 'var(--color-accent-violet)' }} />
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between gap-3 flex-wrap">
-                      <h3
-                        className="font-display font-semibold"
-                        style={{ color: '#F5F5F5', fontSize: '0.95rem', letterSpacing: '-0.01em' }}
-                      >
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                      <h3 style={{ margin: 0, fontFamily: 'Space Grotesk', fontWeight: 600, fontSize: 15, color: '#fff', letterSpacing: '-0.01em' }}>
                         Introduction to Artificial Intelligence
                       </h3>
-                      <div className="flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full"
-                        style={{ color: '#6EE7B7', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', width: 'fit-content' }}>
-                        <CheckCircle2 size={11} />
-                        Completed
+                      <div style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px',
+                        borderRadius: 999, fontSize: 11, fontWeight: 600,
+                        background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: '#6EE7B7',
+                      }}>
+                        <CheckCircle2 size={11} /> Completed
                       </div>
                     </div>
+                    <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--color-muted)' }}>5 December 2025</p>
 
-                    <p className="text-xs mt-2" style={{ color: '#6B7280' }}>5 December 2025</p>
-
-                    <div
-                      className="mt-4 rounded-lg p-3 text-xs leading-relaxed"
-                      style={{ background: '#11151D', border: '1px solid #292E38', color: '#A1A1AA' }}
-                    >
-                      Covers AI fundamentals including machine learning concepts, neural
-                      networks, and practical AI application development.
+                    <div style={{ marginTop: 14, padding: '10px 14px', borderRadius: 10, background: 'rgba(255,255,255,0.02)', border: '1px solid #1e2828', fontSize: 12, lineHeight: 1.65, color: 'var(--color-muted)' }}>
+                      Covers AI fundamentals including machine learning, neural networks, and practical AI application development.
                     </div>
                   </div>
                 </div>
@@ -78,36 +72,34 @@ export default function Certifications() {
             </div>
           </motion.div>
 
-          {/* ── Languages ── */}
+          {/* Languages */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.14 }}
+            initial={{ opacity: 0, x: 24 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.15 }}
           >
-            <p className="text-xs mb-5" style={{ color: '#6B7280' }}>Languages spoken</p>
-
-            <div className="grid grid-cols-2 gap-3">
+            <p style={{ margin: '0 0 1.25rem', fontSize: 11, color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Languages spoken</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 10 }}>
               {languages.map(({ name, level, flag, accent }, i) => (
                 <motion.div
                   key={name}
                   initial={{ opacity: 0, y: 16 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.45, delay: 0.14 + i * 0.06 }}
-                  className="rounded-xl p-5 flex flex-col gap-3"
-                  style={{ background: '#151922', border: `1px solid ${accent}22`, transition: 'border-color 0.2s' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent + '50'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = accent + '22'; }}
+                  transition={{ duration: 0.45, delay: 0.15 + i * 0.06 }}
+                  style={{
+                    background: 'var(--color-card)', border: `1px solid ${accent}20`,
+                    borderRadius: 16, padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 10,
+                    cursor: 'default', transition: 'border-color 0.2s, transform 0.2s',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = accent + '50'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = accent + '20'; e.currentTarget.style.transform = 'translateY(0)'; }}
                 >
-                  {/* Flag monogram */}
-                  <div
-                    className="w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold text-xs"
-                    style={{ background: accent + '15', border: `1px solid ${accent}30`, color: accent }}
-                  >
+                  <div style={{ width: 36, height: 36, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 12, background: accent + '15', border: `1px solid ${accent}30`, color: accent }}>
                     {flag}
                   </div>
                   <div>
-                    <p className="font-display font-semibold text-sm" style={{ color: '#F5F5F5' }}>{name}</p>
-                    <p className="text-xs mt-0.5" style={{ color: accent + '99' }}>{level}</p>
+                    <p style={{ margin: 0, fontFamily: 'Space Grotesk', fontWeight: 600, fontSize: 14, color: '#fff' }}>{name}</p>
+                    <p style={{ margin: '3px 0 0', fontSize: 11, color: accent + '99' }}>{level}</p>
                   </div>
                 </motion.div>
               ))}
@@ -115,7 +107,7 @@ export default function Certifications() {
           </motion.div>
         </div>
 
-        <div className="mt-20 h-px" style={{ background: '#292E38' }} />
+        <div style={{ marginTop: '5rem', height: 1, background: '#1e2828' }} />
       </div>
     </section>
   );
