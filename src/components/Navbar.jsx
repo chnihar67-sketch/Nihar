@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Download, ExternalLink } from 'lucide-react';
+import { viewResume, downloadResume } from '../hooks/useResume';
 
 const navLinks = [
   { label: 'Home',      href: '#home' },
@@ -109,17 +110,26 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Resume CTA */}
-        <div className="hidden md:block">
-          <a
-            href="/nihar-resume.pdf"
-            download="Nihar-Chowdary-CH-Resume.pdf"
+        {/* Resume CTA — desktop: two actions (View + Download) */}
+        <div className="hidden md:flex items-center gap-2">
+          <button
+            onClick={viewResume}
             className="btn-secondary text-xs"
-            style={{ padding: '8px 18px', fontSize: '0.75rem' }}
+            style={{ padding: '8px 14px', fontSize: '0.75rem' }}
+            aria-label="View resume in new tab"
+          >
+            <ExternalLink size={12} />
+            View Resume
+          </button>
+          <button
+            onClick={downloadResume}
+            className="btn-secondary text-xs"
+            style={{ padding: '8px 14px', fontSize: '0.75rem' }}
+            aria-label="Download resume PDF"
           >
             <Download size={12} />
-            Resume
-          </a>
+            Download
+          </button>
         </div>
 
         {/* Mobile hamburger — 44px touch target */}
@@ -160,9 +170,25 @@ export default function Navbar() {
                   {label}
                 </button>
               ))}
-              <a href="/nihar-resume.pdf" download className="btn-secondary justify-center mt-3" style={{ fontSize: '0.8rem', padding: '12px 18px' }}>
-                <Download size={13} /> Download Resume
-              </a>
+              {/* Mobile drawer resume buttons */}
+              <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+                <button
+                  onClick={() => { setMenuOpen(false); viewResume(); }}
+                  className="btn-secondary justify-center flex-1"
+                  style={{ fontSize: '0.8rem', padding: '12px 12px' }}
+                  aria-label="View resume in new tab"
+                >
+                  <ExternalLink size={13} /> View Resume
+                </button>
+                <button
+                  onClick={() => { setMenuOpen(false); downloadResume(); }}
+                  className="btn-secondary justify-center flex-1"
+                  style={{ fontSize: '0.8rem', padding: '12px 12px' }}
+                  aria-label="Download resume PDF"
+                >
+                  <Download size={13} /> Download
+                </button>
+              </div>
             </div>
           </motion.div>
         )}

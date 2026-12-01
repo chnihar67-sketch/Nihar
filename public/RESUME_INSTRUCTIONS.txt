@@ -1,0 +1,18 @@
+HOW TO ADD YOUR ACTUAL RESUME
+==============================
+
+The file  public/resume.pdf  is currently a placeholder.
+Replace it with your real resume PDF:
+
+  1. Export your resume as a PDF.
+  2. Rename it to exactly:  resume.pdf  (all lowercase)
+  3. Copy it into this folder (public/)
+  4. Run:  npm run build
+  5. Done.  The URL /resume.pdf will return your real PDF.
+
+The download filename shown to the user is:
+  Nihar_Chowdary_CH_Resume.pdf
+
+That is set in:  src/hooks/useResume.js  → RESUME_FILENAME constant.
+
+You can delete this RESUME_INSTRUCTIONS.txt file at any time.

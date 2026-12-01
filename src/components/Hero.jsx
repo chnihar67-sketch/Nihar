@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, ArrowRight, GitBranch, Link2, Mail } from 'lucide-react';
+import { ArrowDown, Download, ArrowRight, GitBranch, Link2, Mail, ExternalLink } from 'lucide-react';
+import { viewResume, downloadResume } from '../hooks/useResume';
 
 const roles = ['Software Developer', 'AI Enthusiast', 'Web Developer'];
 
@@ -200,9 +201,12 @@ export default function Hero() {
               <button onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })} className="btn-primary">
                 Explore Projects <ArrowRight size={13} />
               </button>
-              <a href="/nihar-resume.pdf" download className="btn-secondary">
-                <Download size={13} /> Resume
-              </a>
+              <button onClick={viewResume} className="btn-secondary" aria-label="View resume in new tab">
+                <ExternalLink size={13} /> View Resume
+              </button>
+              <button onClick={downloadResume} className="btn-secondary" aria-label="Download resume PDF">
+                <Download size={13} /> Download CV
+              </button>
             </motion.div>
 
             {/* Socials — template style circular icons */}
